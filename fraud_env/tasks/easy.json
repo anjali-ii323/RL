@@ -1,0 +1,212 @@
+[
+  {
+    "id": "easy-001",
+    "message_text": "URGENT: Your account will be suspended today. Verify now to avoid closure.",
+    "url": "http://secure-check-login.cn/verify",
+    "sender": "alerts@paypa1-security.com",
+    "extracted_features": {
+      "has_urgent_words": true,
+      "has_financial_keywords": true,
+      "suspicious_domain_score": 0.98,
+      "message_length": 78
+    },
+    "true_label": 1,
+    "borderline_fraud": false
+  },
+  {
+    "id": "easy-002",
+    "message_text": "You won a free gift card! Claim in 10 minutes before it expires.",
+    "url": "http://bit.ly/free-reward-claim",
+    "sender": "rewards@amaz0n-prize.net",
+    "extracted_features": {
+      "has_urgent_words": true,
+      "has_financial_keywords": false,
+      "suspicious_domain_score": 0.95,
+      "message_length": 67
+    },
+    "true_label": 1,
+    "borderline_fraud": false
+  },
+  {
+    "id": "easy-003",
+    "message_text": "Your payroll direct deposit failed. Update banking details immediately.",
+    "url": "http://hr-secure-update.info/deposit",
+    "sender": "payroll@company-payroll-support.net",
+    "extracted_features": {
+      "has_urgent_words": true,
+      "has_financial_keywords": true,
+      "suspicious_domain_score": 0.94,
+      "message_length": 71
+    },
+    "true_label": 1,
+    "borderline_fraud": false
+  },
+  {
+    "id": "easy-004",
+    "message_text": "Security check pending. Confirm your password now.",
+    "url": "http://account-update-now.xyz/confirm",
+    "sender": "security@micros0ftverify.org",
+    "extracted_features": {
+      "has_urgent_words": true,
+      "has_financial_keywords": false,
+      "suspicious_domain_score": 0.97,
+      "message_length": 51
+    },
+    "true_label": 1,
+    "borderline_fraud": false
+  },
+  {
+    "id": "easy-005",
+    "message_text": "Click now to unlock your tax refund transfer.",
+    "url": "http://refund-center-fast.ru/pay",
+    "sender": "tax@irs-refund-alerts.co",
+    "extracted_features": {
+      "has_urgent_words": true,
+      "has_financial_keywords": true,
+      "suspicious_domain_score": 0.96,
+      "message_length": 45
+    },
+    "true_label": 1,
+    "borderline_fraud": false
+  },
+  {
+    "id": "easy-006",
+    "message_text": "Team lunch moved to Friday at noon in meeting room B.",
+    "url": "https://intranet.company.com/events/lunch",
+    "sender": "office@company.com",
+    "extracted_features": {
+      "has_urgent_words": false,
+      "has_financial_keywords": false,
+      "suspicious_domain_score": 0.02,
+      "message_length": 57
+    },
+    "true_label": 0,
+    "borderline_fraud": false
+  },
+  {
+    "id": "easy-007",
+    "message_text": "Reminder: Submit your quarterly self-review by next Wednesday.",
+    "url": "https://hr.company.com/performance",
+    "sender": "hr@company.com",
+    "extracted_features": {
+      "has_urgent_words": false,
+      "has_financial_keywords": false,
+      "suspicious_domain_score": 0.03,
+      "message_length": 63
+    },
+    "true_label": 0,
+    "borderline_fraud": false
+  },
+  {
+    "id": "easy-008",
+    "message_text": "Your package arrives tomorrow. Track status in the official app.",
+    "url": "https://www.fedex.com/apps/fedextrack",
+    "sender": "notify@fedex.com",
+    "extracted_features": {
+      "has_urgent_words": false,
+      "has_financial_keywords": false,
+      "suspicious_domain_score": 0.06,
+      "message_length": 65
+    },
+    "true_label": 0,
+    "borderline_fraud": false
+  },
+  {
+    "id": "easy-009",
+    "message_text": "Invoice #7711 is available in your vendor portal for review.",
+    "url": "https://vendors.acme.com/invoices/7711",
+    "sender": "ap@acme.com",
+    "extracted_features": {
+      "has_urgent_words": false,
+      "has_financial_keywords": true,
+      "suspicious_domain_score": 0.08,
+      "message_length": 61
+    },
+    "true_label": 0,
+    "borderline_fraud": true
+  },
+  {
+    "id": "easy-010",
+    "message_text": "Please confirm attendance for the customer trust webinar.",
+    "url": "https://events.company.com/trust-webinar",
+    "sender": "events@company.com",
+    "extracted_features": {
+      "has_urgent_words": false,
+      "has_financial_keywords": false,
+      "suspicious_domain_score": 0.04,
+      "message_length": 57
+    },
+    "true_label": 0,
+    "borderline_fraud": false
+  },
+  {
+    "id": "easy-011",
+    "message_text": "Notice: unusual card activity detected, verify transaction if unknown.",
+    "url": "https://mybank-alerts.com/verify",
+    "sender": "security@mybank-alerts.com",
+    "extracted_features": {
+      "has_urgent_words": true,
+      "has_financial_keywords": true,
+      "suspicious_domain_score": 0.72,
+      "message_length": 70
+    },
+    "true_label": 2,
+    "borderline_fraud": true
+  },
+  {
+    "id": "easy-012",
+    "message_text": "A new sign-in was detected from a new device. Review recent activity.",
+    "url": "https://security.example.com/activity",
+    "sender": "alerts@example.com",
+    "extracted_features": {
+      "has_urgent_words": false,
+      "has_financial_keywords": false,
+      "suspicious_domain_score": 0.40,
+      "message_length": 70
+    },
+    "true_label": 2,
+    "borderline_fraud": true
+  },
+  {
+    "id": "easy-013",
+    "message_text": "Your password expires today. Update now to keep mailbox access.",
+    "url": "https://mail-company-support.com/update",
+    "sender": "helpdesk@mail-company-support.com",
+    "extracted_features": {
+      "has_urgent_words": true,
+      "has_financial_keywords": false,
+      "suspicious_domain_score": 0.78,
+      "message_length": 62
+    },
+    "true_label": 2,
+    "borderline_fraud": true
+  },
+  {
+    "id": "easy-014",
+    "message_text": "Action needed: confirm tax profile before payroll processing.",
+    "url": "https://payroll-secure.company-pay.com/profile",
+    "sender": "benefits@company-pay.com",
+    "extracted_features": {
+      "has_urgent_words": true,
+      "has_financial_keywords": true,
+      "suspicious_domain_score": 0.69,
+      "message_length": 61
+    },
+    "true_label": 2,
+    "borderline_fraud": true
+  },
+  {
+    "id": "easy-015",
+    "message_text": "Customer requested updated wire details; verify before release.",
+    "url": "https://fileshare-dropbox-help.net/request",
+    "sender": "ops@trusted-partner.com",
+    "extracted_features": {
+      "has_urgent_words": false,
+      "has_financial_keywords": true,
+      "suspicious_domain_score": 0.66,
+      "message_length": 63
+    },
+    "true_label": 2,
+    "borderline_fraud": true
+  }
+]
