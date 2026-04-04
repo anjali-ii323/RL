@@ -1,0 +1,17 @@
+name: adaptive-phishing-fraud-detection
+version: 1.0.0
+description: Deterministic adaptive phishing and fraud detection benchmark environment.
+author: OpenEnv Builder
+entrypoint: fraud_env.env:AdaptivePhishingFraudEnv
+methods:
+  - reset
+  - step
+  - state
+observation_model: fraud_env.models:Observation
+action_model: fraud_env.models:Action
+reward_model: fraud_env.models:Reward
+tasks:
+  - easy
+  - medium
+  - hard
+deterministic: true
