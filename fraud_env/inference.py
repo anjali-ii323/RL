@@ -15,28 +15,53 @@ SYSTEM_PROMPT = (
 )
 
 
-def _model_action(client: OpenAI, model: str, observation: dict) -> int:
-    response = client.chat.completions.create(
-        model=model,
-        temperature=0,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": json.dumps(observation, ensure_ascii=False)},
-        ],
-    )
-    text = response.choices[0].message.content.strip()
-    for ch in text:
-        if ch in {"0", "1", "2"}:
-            return int(ch)
-    return 2
+def _heuristic_action(observation: dict) -> int:
+    features = observation.get("extracted_features", {})
+    score = float(features.get("suspicious_domain_score", 0.0))
+    urgent = bool(features.get("has_urgent_words", False))
+    financial = bool(features.get("has_financial_keywords", False))
+
+    if score > 0.78 or (urgent and financial and score > 0.55):
+        return 1
+    if score > 0.45 or urgent or financial:
+        return 2
+    return 0
+
+
+def _model_action(client: OpenAI | None, model: str, observation: dict) -> int:
+    if client is None or not model:
+        return _heuristic_action(observation)
+
+    try:
+        response = client.chat.completions.create(
+            model=model,
+            temperature=0,
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": json.dumps(observation, ensure_ascii=False)},
+            ],
+        )
+        text = (response.choices[0].message.content or "").strip()
+        for ch in text:
+            if ch in {"0", "1", "2"}:
+                return int(ch)
+    except Exception:
+        pass
+
+    return _heuristic_action(observation)
 
 
 def run_all_tasks() -> None:
     base_url = os.getenv("API_BASE_URL")
-    model = os.getenv("MODEL_NAME", "gpt-4o-mini")
+    model = os.getenv("MODEL_NAME", "")
     api_key = os.getenv("OPENAI_API_KEY", "")
 
-    client = OpenAI(base_url=base_url, api_key=api_key) if base_url else OpenAI(api_key=api_key)
+    client = None
+    if api_key:
+        try:
+            client = OpenAI(base_url=base_url, api_key=api_key) if base_url else OpenAI(api_key=api_key)
+        except Exception:
+            client = None
 
     for task in ("easy", "medium", "hard"):
         env = AdaptivePhishingFraudEnv(task_name=task)
